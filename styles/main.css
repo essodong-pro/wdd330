@@ -1,0 +1,132 @@
+/* CSS Variables & Theme Setup */
+:root {
+    --bg-color: #121212;
+    --surface-color: #1e1e1e;
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --accent-red: #e50914;
+    --accent-blue: #0077ed;
+    --font-stack: 'Roboto', 'Open Sans', sans-serif;
+    --border-radius: 8px;
+    --transition-speed: 0.3s;
+}
+
+/* Global Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-stack);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header & Navigation Layout */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--surface-color);
+    border-bottom: 1px solid #282828;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-icon {
+    font-size: 1.5rem;
+}
+
+.site-header h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.search-container {
+    display: flex;
+    gap: 0.5rem;
+    flex: 0 1 400px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 0.5rem 1rem;
+    background-color: #2a2a2a;
+    border: 1px solid #333;
+    border-radius: var(--border-radius);
+    color: var(--text-primary);
+}
+
+.search-container input:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+}
+
+.search-container button,
+.nav-links button {
+    background-color: var(--accent-red);
+    color: var(--text-primary);
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.search-container button:hover,
+.nav-links button:hover {
+    opacity: 0.9;
+}
+
+/* Main Content Area & Grid Layout */
+.main-content {
+    padding: 2rem;
+    flex: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.media-section {
+    margin-bottom: 2.5rem;
+}
+
+.media-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--accent-red);
+    padding-left: 0.5rem;
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .site-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: stretch;
+    }
+
+    .search-container {
+        flex: 1;
+    }
+}
