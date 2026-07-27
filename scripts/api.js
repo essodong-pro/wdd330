@@ -1,4 +1,4 @@
-const API_KEY = 'YOUR_TMDB_API_KEY_PLACEHOLDER'; // Replace with valid TMDb API key during testing
+const API_KEY = 'b714efbb9574c5ca96bc00faf1c87a8d';
 const BASE_URL = 'https://api.themoviedb.org/3';
 
 /**
