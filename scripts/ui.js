@@ -5,7 +5,7 @@ const uiRenderer = {
     /**
      * Renders a collection of media objects into a targeted DOM grid container.
      */
-    renderMediaGrid(items, containerElementId) {
+    renderMediaGrid(items, containerElementId, onCardClick) {
         const container = document.getElementById(containerElementId);
         if (!container) return;
 
@@ -24,7 +24,7 @@ const uiRenderer = {
             const rating = item.vote_average ? item.vote_average.toFixed(1) : 'NR';
 
             return `
-                <div class="media-card" data-id="${item.id}">
+                <div class="media-card" data-id="${item.id}" data-type="${item.media_type || (containerElementId.includes('tv') ? 'tv' : 'movie')}">
                     <img src="${posterPath}" alt="${title} poster" class="media-poster" loading="lazy">
                     <div class="media-info">
                         <h3 class="media-title" title="${title}">${title}</h3>
@@ -36,6 +36,19 @@ const uiRenderer = {
                 </div>
             `;
         }).join('');
+
+        // Attach click listeners to each rendered card
+        const cardElements = container.querySelectorAll('.media-card');
+        cardElements.forEach(card => {
+            card.addEventListener('click', () => {
+                const id = card.getAttribute('data-id');
+                const type = card.getAttribute('data-type');
+                const clickedItem = items.find(i => i.id == id);
+                if (onCardClick && clickedItem) {
+                    onCardClick(clickedItem, type);
+                }
+            });
+        });
     },
 
     /**
