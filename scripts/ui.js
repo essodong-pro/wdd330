@@ -37,7 +37,6 @@ const uiRenderer = {
             `;
         }).join('');
 
-        // Attach click listeners to each rendered card
         const cardElements = container.querySelectorAll('.media-card');
         cardElements.forEach(card => {
             card.addEventListener('click', () => {

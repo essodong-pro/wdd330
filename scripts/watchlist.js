@@ -21,9 +21,9 @@ const watchlistManager = {
         const index = watchlist.findIndex(w => w.id == item.id);
 
         if (index > -1) {
-            watchlist.splice(index, 1); // Remove if exists
+            watchlist.splice(index, 1);
         } else {
-            watchlist.push(item); // Add if not
+            watchlist.push(item);
         }
         this.saveWatchlist(watchlist);
     }

@@ -1,27 +1,22 @@
 /**
- * Main application entry point for Week 6 Features & Logic.
+ * Main application entry point.
  */
 document.addEventListener('DOMContentLoaded', async () => {
-    console.log("The Movie & TV Hub initialized - Week 6 Core Features Loaded");
-
     const searchInput = document.getElementById('search-input');
     const searchBtn = document.getElementById('search-btn');
     const watchlistBtnNav = document.getElementById('watchlist-btn');
     const mainContent = document.querySelector('.main-content');
 
-    // Modal Elements
     const mediaModal = document.getElementById('media-modal');
     const modalBody = document.getElementById('modal-body');
     const modalCloseBtn = document.getElementById('modal-close-btn');
 
-    // Keep backup of original home content to restore if home/search is cleared
     const homeHTML = mainContent.innerHTML;
 
-    // Close modal function
     function closeModal() {
         mediaModal.classList.add('hidden');
         mediaModal.setAttribute('aria-hidden', 'true');
-        modalBody.innerHTML = ''; // Clear content/stop video playback
+        modalBody.innerHTML = '';
     }
 
     modalCloseBtn.addEventListener('click', closeModal);
@@ -31,7 +26,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
-    // Handle Card Click (Opens Modal, Shows Details, Fetches & Embeds YouTube Trailer)
     async function handleCardClick(item, mediaType) {
         const type = item.media_type || mediaType || 'movie';
         const title = item.title || item.name;
@@ -82,7 +76,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             const nowInWatchlist = watchlistManager.isItemInWatchlist(item.id);
             watchlistBtn.textContent = nowInWatchlist ? '❌ Remove from Watchlist' : '⭐ Add to Watchlist';
 
-            // If currently viewing the watchlist page, refresh it instantly
             if (document.getElementById('watchlist-grid')) {
                 showWatchlistPage();
             }
@@ -92,7 +85,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         mediaModal.setAttribute('aria-hidden', 'false');
     }
 
-    // Display Watchlist Page View
     function showWatchlistPage() {
         const savedItems = watchlistManager.getWatchlist();
 
@@ -113,7 +105,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         uiRenderer.renderMediaGrid(savedItems, 'watchlist-grid', handleCardClick);
     }
 
-    // Initial Trending Load
     uiRenderer.renderSpinner('trending-movies-grid');
     uiRenderer.renderSpinner('trending-tv-grid');
 
@@ -125,7 +116,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     uiRenderer.renderMediaGrid(movies, 'trending-movies-grid', handleCardClick);
     uiRenderer.renderMediaGrid(tvShows, 'trending-tv-grid', handleCardClick);
 
-    // Search Handler Function
     async function handleSearch() {
         const query = searchInput.value.trim();
         if (!query) return;
@@ -151,7 +141,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         uiRenderer.renderMediaGrid(filteredResults, 'search-results-grid', handleCardClick);
     }
 
-    // Event Listeners
     searchBtn.addEventListener('click', handleSearch);
     searchInput.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') {
@@ -159,12 +148,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
-    // Clicking the "Watchlist" button in header opens the watchlist view
     watchlistBtnNav.addEventListener('click', showWatchlistPage);
 
-    // Clicking logo/title can return home
-    document.querySelector('.logo-container').style.cursor = 'pointer';
-    document.querySelector('.logo-container').addEventListener('click', () => {
+    const logoContainer = document.querySelector('.logo-container');
+    logoContainer.style.cursor = 'pointer';
+    logoContainer.addEventListener('click', () => {
         mainContent.innerHTML = homeHTML;
         loadTrending();
     });

@@ -35,7 +35,6 @@ const apiService = {
     },
 
     async getVideos(mediaType, id) {
-        // mediaType should be 'movie' or 'tv'
         const data = await fetchFromAPI(`/${mediaType}/${id}/videos?api_key=${API_KEY}`);
         return data || [];
     }
